@@ -1,0 +1,65 @@
+{
+  "n_rows": 10000,
+  "n_columns": 22,
+  "churn_rate": 0.2687,
+  "gate": "PASS",
+  "failed_checks": [],
+  "findings": [
+    {
+      "check_id": "L1_PLANTED_POST_OUTCOME",
+      "severity": "critical",
+      "status": "PASS",
+      "column": null,
+      "detail": "No planted post-outcome columns remain in the training view."
+    },
+    {
+      "check_id": "L2_NAME_HEURISTIC",
+      "severity": "high",
+      "status": "PASS",
+      "column": null,
+      "detail": "No remaining column names match leakage heuristics."
+    },
+    {
+      "check_id": "L3_TARGET_ASSOCIATION",
+      "severity": "critical",
+      "status": "PASS",
+      "column": null,
+      "detail": "No remaining field has near-perfect association with the label."
+    },
+    {
+      "check_id": "L4_DIFFERENTIAL_MISSINGNESS",
+      "severity": "critical",
+      "status": "PASS",
+      "column": null,
+      "detail": "No remaining field has outcome-dependent missingness."
+    },
+    {
+      "check_id": "L5_TEMPORAL_SPLIT",
+      "severity": "critical",
+      "status": "PASS",
+      "column": "snapshot_date",
+      "detail": "Train ends 2025-08-01, val 2025-09-01\u20132025-10-01, test starts 2025-11-01."
+    },
+    {
+      "check_id": "L6_GROUP_LEAKAGE",
+      "severity": "critical",
+      "status": "PASS",
+      "column": "customer_id",
+      "detail": "Each customer_id belongs to exactly one split."
+    },
+    {
+      "check_id": "L7_FEATURE_ALLOWLIST",
+      "severity": "high",
+      "status": "PASS",
+      "column": null,
+      "detail": "Training view matches the approved feature allowlist."
+    },
+    {
+      "check_id": "L8_PREPROCESS_FIT_SCOPE",
+      "severity": "high",
+      "status": "PASS",
+      "column": null,
+      "detail": "Imputers, scalers, and one-hot encoders are fit on the train split only."
+    }
+  ]
+}

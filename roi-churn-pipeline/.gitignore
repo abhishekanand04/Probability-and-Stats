@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+artifacts/model/
+artifacts/*.png
+artifacts/batch_predictions.csv
+artifacts/test_scores.csv
+artifacts/roi_curve_*.csv
+data/raw/*.csv
+data/processed/
+*.joblib
+.ipynb_checkpoints/
