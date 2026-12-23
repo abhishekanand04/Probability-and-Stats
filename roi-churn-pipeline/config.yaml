@@ -1,0 +1,81 @@
+project:
+  name: roi-churn-pipeline
+  random_seed: 42
+
+data:
+  n_customers: 10000
+  snapshot_start: "2025-01-01"
+  snapshot_end: "2025-12-01"
+  raw_csv: data/raw/customer_snapshots.csv
+  train_end: "2025-08-01"
+  val_end: "2025-10-01"
+
+split:
+  id_column: customer_id
+  time_column: snapshot_date
+  target_column: churned_within_90d
+
+features:
+  numeric:
+    - tenure_months
+    - monthly_charges
+    - total_charges
+    - support_tickets_90d
+    - late_payments_90d
+    - usage_trend_90d
+    - nps_score
+    - days_since_last_login
+    - num_products
+    - avg_monthly_usage_gb
+  categorical:
+    - contract_type
+    - payment_method
+    - internet_service
+  binary:
+    - paperless_billing
+    - has_partner
+    - has_dependents
+    - senior_flag
+    - competitor_offer_seen
+
+# Columns that must never enter training. The leakage audit fails closed if any remain.
+leakage_columns:
+  - cancellation_reason
+  - exit_survey_score
+  - retention_offer_accepted
+  - days_to_churn
+  - account_closed_flag
+  - support_tickets_next_30d
+
+roi:
+  ltv_loss_usd: 1800
+  offer_cost_usd: 120
+  save_rate: 0.35
+  threshold_grid_start: 0.05
+  threshold_grid_end: 0.95
+  threshold_grid_step: 0.01
+
+training:
+  models:
+    - logistic_regression
+    - random_forest
+    - xgboost
+  selection_metric: val_net_savings_usd
+
+serving:
+  local_host: "127.0.0.1"
+  local_port: 8080
+  model_dir: artifacts/model
+  batch_output: artifacts/batch_predictions.csv
+
+gcp:
+  project_id: "${GCP_PROJECT_ID}"
+  region: "${GCP_REGION:-us-central1}"
+  bucket: "${GCS_BUCKET}"
+  bq_dataset: churn_roi
+  bq_raw_table: customer_snapshots
+  bq_feature_table: customer_features
+  bq_batch_input: batch_scoring_input
+  bq_batch_output: batch_predictions
+  model_display_name: roi-churn-xgboost
+  endpoint_display_name: roi-churn-endpoint

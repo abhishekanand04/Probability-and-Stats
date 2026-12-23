@@ -1,0 +1,71 @@
+{
+  "n_rows": 10000,
+  "n_columns": 28,
+  "churn_rate": 0.2687,
+  "gate": "FAIL",
+  "failed_checks": [
+    "L1_PLANTED_POST_OUTCOME",
+    "L2_NAME_HEURISTIC",
+    "L3_TARGET_ASSOCIATION",
+    "L4_DIFFERENTIAL_MISSINGNESS",
+    "L7_FEATURE_ALLOWLIST"
+  ],
+  "findings": [
+    {
+      "check_id": "L1_PLANTED_POST_OUTCOME",
+      "severity": "critical",
+      "status": "FAIL",
+      "column": "account_closed_flag,cancellation_reason,days_to_churn,exit_survey_score,retention_offer_accepted,support_tickets_next_30d",
+      "detail": "Post-outcome columns are still present. Drop them before training."
+    },
+    {
+      "check_id": "L2_NAME_HEURISTIC",
+      "severity": "high",
+      "status": "FAIL",
+      "column": "cancellation_reason,exit_survey_score,retention_offer_accepted,days_to_churn,account_closed_flag,support_tickets_next_30d",
+      "detail": "Column names look like labels or post-outcome fields."
+    },
+    {
+      "check_id": "L3_TARGET_ASSOCIATION",
+      "severity": "critical",
+      "status": "FAIL",
+      "column": "account_closed_flag (AUC=1.000)",
+      "detail": "One or more fields separate the label almost perfectly."
+    },
+    {
+      "check_id": "L4_DIFFERENTIAL_MISSINGNESS",
+      "severity": "critical",
+      "status": "FAIL",
+      "column": "exit_survey_score (null rate churn=0.00, retain=1.00),days_to_churn (null rate churn=0.00, retain=1.00)",
+      "detail": "Missingness itself encodes the outcome."
+    },
+    {
+      "check_id": "L5_TEMPORAL_SPLIT",
+      "severity": "critical",
+      "status": "PASS",
+      "column": "snapshot_date",
+      "detail": "Train ends 2025-08-01, val 2025-09-01\u20132025-10-01, test starts 2025-11-01."
+    },
+    {
+      "check_id": "L6_GROUP_LEAKAGE",
+      "severity": "critical",
+      "status": "PASS",
+      "column": "customer_id",
+      "detail": "Each customer_id belongs to exactly one split."
+    },
+    {
+      "check_id": "L7_FEATURE_ALLOWLIST",
+      "severity": "high",
+      "status": "FAIL",
+      "column": "cancellation_reason,exit_survey_score,retention_offer_accepted,days_to_churn,account_closed_flag,support_tickets_next_30d",
+      "detail": "Unexpected columns remain in the training view."
+    },
+    {
+      "check_id": "L8_PREPROCESS_FIT_SCOPE",
+      "severity": "high",
+      "status": "PASS",
+      "column": null,
+      "detail": "Imputers, scalers, and one-hot encoders are fit on the train split only."
+    }
+  ]
+}

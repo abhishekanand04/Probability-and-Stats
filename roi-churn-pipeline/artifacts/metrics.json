@@ -1,0 +1,126 @@
+{
+  "model_name": "logistic_regression",
+  "threshold": 0.4,
+  "analytic_breakeven_threshold": 0.19047619047619047,
+  "roi": {
+    "ltv_loss_usd": 1800,
+    "offer_cost_usd": 120,
+    "save_rate": 0.35,
+    "threshold_grid_start": 0.05,
+    "threshold_grid_end": 0.95,
+    "threshold_grid_step": 0.01
+  },
+  "feature_columns": [
+    "tenure_months",
+    "monthly_charges",
+    "total_charges",
+    "support_tickets_90d",
+    "late_payments_90d",
+    "usage_trend_90d",
+    "nps_score",
+    "days_since_last_login",
+    "num_products",
+    "avg_monthly_usage_gb",
+    "contract_type",
+    "payment_method",
+    "internet_service",
+    "paperless_billing",
+    "has_partner",
+    "has_dependents",
+    "senior_flag",
+    "competitor_offer_seen"
+  ],
+  "val_policy": {
+    "threshold": 0.4,
+    "tp": 367,
+    "fp": 544,
+    "tn": 649,
+    "fn": 75,
+    "precision": 0.40285400658616904,
+    "recall": 0.830316742081448,
+    "contacted": 911,
+    "do_nothing_loss_usd": 795600.0,
+    "policy_loss_usd": 673710.0,
+    "net_savings_usd": 121890.0,
+    "savings_per_customer_usd": 74.55045871559633
+  },
+  "test_metrics": {
+    "roc_auc": 0.7591387285603177,
+    "pr_auc": 0.5444092226448082
+  },
+  "test_policy": {
+    "threshold": 0.4,
+    "tp": 392,
+    "fp": 549,
+    "tn": 624,
+    "fn": 87,
+    "precision": 0.4165781083953241,
+    "recall": 0.8183716075156576,
+    "contacted": 941,
+    "do_nothing_loss_usd": 862200.0,
+    "policy_loss_usd": 728160.0,
+    "net_savings_usd": 134040.0,
+    "savings_per_customer_usd": 81.13801452784503
+  },
+  "test_policy_threshold_0_50": {
+    "threshold": 0.5,
+    "tp": 350,
+    "fp": 365,
+    "tn": 808,
+    "fn": 129,
+    "precision": 0.48951048951048953,
+    "recall": 0.7306889352818372,
+    "contacted": 715,
+    "do_nothing_loss_usd": 862200.0,
+    "policy_loss_usd": 727500.0,
+    "net_savings_usd": 134700.0,
+    "savings_per_customer_usd": 81.53753026634382
+  },
+  "test_policy_analytic_threshold": {
+    "threshold": 0.19047619047619047,
+    "tp": 464,
+    "fp": 935,
+    "tn": 238,
+    "fn": 15,
+    "precision": 0.3316654753395282,
+    "recall": 0.9686847599164927,
+    "contacted": 1399,
+    "do_nothing_loss_usd": 862200.0,
+    "policy_loss_usd": 737760.0,
+    "net_savings_usd": 124440.0,
+    "savings_per_customer_usd": 75.32687651331719
+  },
+  "leaderboard": [
+    {
+      "model": "logistic_regression",
+      "val_roc_auc": 0.7497657906414872,
+      "val_pr_auc": 0.5174263797218757,
+      "val_threshold": 0.4,
+      "val_net_savings_usd": 121890.0,
+      "val_precision": 0.40285400658616904,
+      "val_recall": 0.830316742081448
+    },
+    {
+      "model": "random_forest",
+      "val_roc_auc": 0.7285864374765317,
+      "val_pr_auc": 0.4870840074886933,
+      "val_threshold": 0.34,
+      "val_net_savings_usd": 115440.0,
+      "val_precision": 0.35452103849597133,
+      "val_recall": 0.8959276018099548
+    },
+    {
+      "model": "xgboost",
+      "val_roc_auc": 0.7212756919132344,
+      "val_pr_auc": 0.4830734518530904,
+      "val_threshold": 0.15,
+      "val_net_savings_usd": 115050.0,
+      "val_precision": 0.3676042677012609,
+      "val_recall": 0.8574660633484162
+    }
+  ],
+  "n_train": 6713,
+  "n_val": 1635,
+  "n_test": 1652,
+  "test_churn_rate": 0.2899515738498789
+}
